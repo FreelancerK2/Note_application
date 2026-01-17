@@ -1,0 +1,17 @@
+# Example override file for local development
+# Copy this to docker-compose.override.yml and customize as needed
+# This file is gitignored and won't be committed
+
+version: '3.8'
+
+services:
+  backend:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      # Override with your local Google OAuth Client ID if needed
+      - GoogleOAuth__ClientId=your-google-client-id-here
+    # Mount local code for development (hot reload)
+    volumes:
+      - ./backend:/src
+      - backend-uploads:/app/wwwroot
+
